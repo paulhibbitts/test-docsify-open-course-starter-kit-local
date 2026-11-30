@@ -20,6 +20,7 @@
 * Updated ReadMe with where the Continue where you left off link goes, and what search engines can index
 * Badges have WCAG AA contrast: the default background is a little darker
 * Previous/Next no longer briefly shows the new page partway down before it scrolls to the top
+* Embedly cards follow the site's light or dark setting (Light, Auto or Dark), instead of always showing light
 
 **Bugfix:**
 * Cards in a list are the same height in each row, even when one has fewer parts (such as no subtitle)
