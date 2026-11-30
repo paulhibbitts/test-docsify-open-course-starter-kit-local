@@ -1,12 +1,18 @@
 # Changelog
 
-## [v2.1.2](https://github.com/hibbitts-design/docsify-open-course-starter-kit-local/releases/tag/v2.1.2)
-### XX/XX/2026
+## [v2.2.1](https://github.com/hibbitts-design/docsify-open-course-starter-kit-local/releases/tag/v2.2.1)
+### 11/30/2026
+
+**Improved:**
+* Embedly cards follow the site's light or dark setting (Light, Auto or Dark), instead of always showing light
+
+## [v2.2.0](https://github.com/hibbitts-design/docsify-open-course-starter-kit-local/releases/tag/v2.2.0)
+### 11/29/2026
 
 **New:**
 * Card list in rows: `card-list-rows` shows one card per row, for cards without images, such as a guide's sections
 * Portrait guide cover: `guide-cover-portrait`, added to `guide-cover`, shows a book cover whole at its own shape
-* Keep My Place: a Continue where you left off bar on the course's home page, right above What's Happening This Week, to the Sidebar page last read (its label can be changed with `keepMyPlace.label`)
+* Keep My Place: a Continue reading bar on the home page (on each course's or guide's home page in sites with several), to the Sidebar page last read
 * Sticky Previous/Next: add `class="sticky-pagination"` to `<html>` to keep Previous/Next in a bar at the bottom of the screen on phones (off by default)
 
 **Improved:**
@@ -17,10 +23,8 @@
 * A card whose title is a link can be clicked anywhere – on its image, title or text – yet is still one link for keyboard and screen reader users, so its image no longer needs to be a second link
 * Each page has its own Browser tab title, such as "Week 1 | CPT-363" or "Module 2 | CPT363-1"
 * The ← → keys go to the previous and next page
-* Updated ReadMe with where the Continue where you left off link goes, and what search engines can index
 * Badges have WCAG AA contrast: the default background is a little darker
 * Previous/Next no longer briefly shows the new page partway down before it scrolls to the top
-* Embedly cards follow the site's light or dark setting (Light, Auto or Dark), instead of always showing light
 
 **Bugfix:**
 * Cards in a list are the same height in each row, even when one has fewer parts (such as no subtitle)
@@ -38,6 +42,9 @@
 * Letters in a Topics letter bar are at least 18px wide, easier to tap or click
 * Topics pages use `##` letter headings, so headings no longer skip a level
 
+**Bugfix:**
+* Module 3 and Module 5 videos, which are no longer on YouTube, are now Nielsen Norman Group's Customer Journey Mapping 101 and AmberlightUX's Usability Testing
+
 ## [v2.1.0](https://github.com/hibbitts-design/docsify-open-course-starter-kit-local/releases/tag/v2.1.0)
 ### 11/02/2026
 
@@ -51,12 +58,26 @@
 * Draw Mermaid diagrams in Mermaid's dark theme when the page is in dark mode (as the Grav Mermaid plugin does)
 * Updated the included offline KaTeX files from 0.16.3 to 0.19.0 (same as the Grav LaTeX Math plugin), adding its chemistry (\ce) add-on
 * Load Embedly platform.js unconditionally instead of only when a card is detected in the DOM
+* Add collapsible mobile ToC toggle and fix mobile width/rule bugs
+* Pad and contain responsive table labels so long headers don't collide or overflow on mobile
+* Unify docsify-v5-core.css and responsive tables plugin across docsify-this and starter kits
+* Sync print.css image grid print rules from Docsify-This
+* Update vendored Font Awesome from 5.14.0 to 6.6.0
+* Add optional local Mermaid and LaTeX support support, commented out by default
+* Add Edit this Page position and text settings and fix link vertical alignment
+* Enable crossChapter and use a patched pagination plugin that skips external links
+* Show pagination page names when the sidebar is hidden, with smaller titles on phones
+* Give long navbars (6 or more links) room for their extra rows on phones
+* Support a top Edit this Page link below full-width header images
 * A card's link button in its own paragraph now sits at the bottom of the card, lined up across the row
 * Cards in a list line up across each row (image, title, text), however long their titles are
 * An empty navbar no longer leaves space above the page
 * The sidebar no longer shows briefly while a page that hides it is loading
 * A bold first line in a sidebar (such as a guide or course name) shows slightly larger, as a label for the list
 * Updated ReadMe
+
+**Bugfix:**
+* Add top margin to tables and Mermaid diagrams so they don't sit flush against headings
 
 ## [v2.0.0](https://github.com/hibbitts-design/docsify-open-course-starter-kit-local/releases/tag/v2.0.0)
 ### 07/27/2026
