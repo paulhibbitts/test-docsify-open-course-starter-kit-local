@@ -1,5 +1,11 @@
 # Changelog
 
+## [v2.3.4](https://github.com/hibbitts-design/docsify-open-course-starter-kit-local/releases/tag/v2.3.4)
+### XX/XX/2026
+
+**Improved:**
+* Preview cards have a title for screen readers
+
 ## [v2.3.3](https://github.com/hibbitts-design/docsify-open-course-starter-kit-local/releases/tag/v2.3.3)
 ### 12/02/2026
 
