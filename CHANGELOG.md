@@ -5,6 +5,7 @@
 
 **Improved:**
 * Preview cards have a title for screen readers
+* Links inside callouts are a little darker in light mode, so they meet WCAG AA contrast
 
 ## [v2.3.3](https://github.com/hibbitts-design/docsify-open-course-starter-kit-local/releases/tag/v2.3.3)
 ### 12/02/2026
