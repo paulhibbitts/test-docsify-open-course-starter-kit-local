@@ -6,6 +6,8 @@
 **Improved:**
 * Week 1's PDF shows in the browser's own PDF viewer, as in Grav, in place of Google's viewer, which sometimes started a download
 * The search box setting matches the Open Course Starter Kit's (still below the course name)
+* Images in a week's page, such as screenshots and diagrams, enlarge when clicked (Zoom Image plugin on), as in the Open Publishing Starter Kit
+* Banner images don't zoom when clicked
 
 ## [v2.3.4](https://github.com/hibbitts-design/docsify-open-course-starter-kit-local/releases/tag/v2.3.4)
 ### 12/05/2026
