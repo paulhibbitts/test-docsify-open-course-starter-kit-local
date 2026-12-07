@@ -1,5 +1,11 @@
 # Changelog
 
+## [v2.3.7](https://github.com/hibbitts-design/docsify-open-course-starter-kit-local/releases/tag/v2.3.7)
+### XX/XX/2026
+
+**Improved:**
+* Week 8 no longer has the What People Are Really Doing video, as it's no longer available
+
 ## [v2.3.6](https://github.com/hibbitts-design/docsify-open-course-starter-kit-local/releases/tag/v2.3.6)
 ### 12/07/2026
 
