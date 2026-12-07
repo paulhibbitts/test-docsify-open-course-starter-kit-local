@@ -15,7 +15,7 @@
 [Informed Consent Materials](https://canvas.sfu.ca/courses/3703/files)  
 
 ## Supplemental Materials  
-[What People Are Really Doing Video](http://vimeo.com/album/169777/video/7099570)  
+[What People Are Really Doing Video](https://vimeo.com/7099570)  
 
 <div class="video-container-16by9"><iframe src="https://player.vimeo.com/video/7099570" title="Video" frameborder="0" allowfullscreen="true"></iframe></div>
 

@@ -12,7 +12,7 @@
 
 ## Handouts
 [One-Page Touch Interaction Design Checklist](https://canvas.sfu.ca/courses/3703/files)  
-[Responsive Web Design Sketch Sheets](http://jeremypalford.com/wp-content/uploads/2013/07/JPA-Responsive-Web-Design-Sketch-Sheets.zip)  
+[Responsive Web Design Sketch Sheets](https://jeremypalford.com/wp-content/uploads/2013/07/JPA-Responsive-Web-Design-Sketch-Sheets.zip)  
 
 ## Required Reading  
 
