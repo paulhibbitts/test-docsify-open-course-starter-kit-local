@@ -9,6 +9,7 @@
 * Week 4's topic is How to explore and communicate possible design solutions? everywhere, matching its prototyping reading
 * The README's This Week box and badge examples match the course's Week 4 topic and reminder days
 * An icon inside a heading link, such as the calendar before each week in the Schedule, keeps the text colour like the other icons
+* The sidebar lists each page's headings down to level 2, as the Open Publishing and Open Courses Starter Kits do
 
 ## [v2.3.6](https://github.com/hibbitts-design/docsify-open-course-starter-kit-local/releases/tag/v2.3.6)
 ### 12/07/2026
