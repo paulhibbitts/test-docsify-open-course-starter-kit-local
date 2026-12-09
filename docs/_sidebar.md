@@ -13,7 +13,7 @@
 <!-- - [Week 11 (Jul 18 - 24)](module-11) -->
 <!-- - [Week 12 (Jul 25 - 31)](module-12) -->
 <!-- - [Week 13 (Aug 1 - 7)](module-13) -->
-- **LMS Links**
+- **Quick Links**
   - [<i class="fas fa-calendar"></i> Calendar](https://canvas.sfu.ca/courses/3703/calendar)
   - [<i class="fas fa-edit"></i> Assignments](https://canvas.sfu.ca/courses/3703/assignments )
   - [<i class="fas fa-check-circle"></i> Quizzes](https://canvas.sfu.ca/courses/3703/quizzes)

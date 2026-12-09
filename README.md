@@ -116,6 +116,9 @@ https://hibbitts-design.github.io/demo-docsify-open-course-starter-kit/#/resourc
 Example Docsify page displaying only page content with a page Table of Contents included:  
 https://hibbitts-design.github.io/demo-docsify-open-course-starter-kit/#/resources?embedded=true&toc=true  
 
+Showing the schedule inside your LMS? `docs/lms-schedule.md` is a copy of the Schedule with links to your LMS's modules instead of this site's pages, so students stay in the LMS. Replace its links with your own modules' addresses, then embed it like any other page:  
+https://hibbitts-design.github.io/demo-docsify-open-course-starter-kit/#/lms-schedule?embedded=true  
+
 To optionally override the hiding of the navbar when displaying only page content, use the following:
 
 `?embedded=true&navbar=true`
