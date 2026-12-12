@@ -75,11 +75,11 @@
     // Set corethemestyles to true to apply the Docsify v5 core theme defaults
     var corethemestyles = false;
 
-    // Set mermaidDiagrams to true to draw ```mermaid code blocks as diagrams (Mermaid is then loaded only on pages with diagrams)
-    var mermaidDiagrams = false;
+    // mermaidDiagrams draws ```mermaid code blocks as diagrams, loading Mermaid only on pages with diagrams (false shows them as code)
+    var mermaidDiagrams = true;
 
-    // The Mermaid script used when mermaidDiagrams is true – the online copy, or 'assets/vendor/mermaid/mermaid.min.js' to use the included file offline
-    var mermaidScriptURL = mermaidDiagrams ? 'https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js' : '';
+    // The Mermaid script used when mermaidDiagrams is true – the included copy, or 'https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js' for the online one
+    var mermaidScriptURL = mermaidDiagrams ? 'assets/vendor/mermaid/mermaid.min.js' : '';
 
     // Get value from GET-parameter in URL
     // @param {array} name Parameter-name
