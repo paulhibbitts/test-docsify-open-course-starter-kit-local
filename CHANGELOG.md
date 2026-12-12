@@ -1,5 +1,11 @@
 # Changelog
 
+## [v2.3.10](https://github.com/hibbitts-design/docsify-open-course-starter-kit-local/releases/tag/v2.3.10)
+### XX/XX/2026
+
+**Improved:**
+* Embedly's script loads only on pages with a preview card (`embedly-card`), as in Docsify-This, and the example pages no longer load it themselves
+
 ## [v2.3.9](https://github.com/hibbitts-design/docsify-open-course-starter-kit-local/releases/tag/v2.3.9)
 ### XX/XX/2026
 
