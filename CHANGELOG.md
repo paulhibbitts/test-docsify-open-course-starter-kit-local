@@ -1,5 +1,11 @@
 # Changelog
 
+## [v2.3.11](https://github.com/hibbitts-design/docsify-open-course-starter-kit-local/releases/tag/v2.3.11)
+### XX/XX/2026
+
+**Improved:**
+* The unused test page (`docs/test.md`) is removed, as it needed a 3D library the kit doesn't include
+
 ## [v2.3.10](https://github.com/hibbitts-design/docsify-open-course-starter-kit-local/releases/tag/v2.3.10)
 ### XX/XX/2026
 
