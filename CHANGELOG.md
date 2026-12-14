@@ -3,6 +3,9 @@
 ## [v2.3.11](https://github.com/hibbitts-design/docsify-open-course-starter-kit-local/releases/tag/v2.3.11)
 ### XX/XX/2026
 
+**New:**
+* The Edit this Page link can go to the repository itself instead (`editThisPageLinkTo = 'repo'`), with a folder emoji – one link on every page to the course's files
+
 **Improved:**
 * The unused test page (`docs/test.md`) is removed, as it needed a 3D library the kit doesn't include
 
