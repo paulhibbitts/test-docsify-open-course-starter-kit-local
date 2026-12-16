@@ -1,5 +1,11 @@
 # Changelog
 
+## [v2.3.12](https://github.com/hibbitts-design/docsify-open-course-starter-kit-local/releases/tag/v2.3.12)
+### XX/XX/2026
+
+**Improved:**
+* Banners grow with large text, such as the 36px of a presented page, so they no longer become a thin strip
+
 ## [v2.3.11](https://github.com/hibbitts-design/docsify-open-course-starter-kit-local/releases/tag/v2.3.11)
 ### 12/14/2026
 
