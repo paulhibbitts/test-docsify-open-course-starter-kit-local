@@ -5,6 +5,7 @@
 
 **New:**
 * `card-icons-above` keeps a card's icon on its own line above the title, a little larger, and the ReadMe documents it and `card-titles-plain`
+* A Modules page shows every module on a card, with its full title, a short description and its week
 
 **Improved:**
 * A card's icon sits beside the title, centred on its first line, and a long title wraps under its first word, not under the icon
