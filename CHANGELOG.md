@@ -1,5 +1,11 @@
 # Changelog
 
+## [v2.3.15](https://github.com/hibbitts-design/docsify-open-course-starter-kit-local/releases/tag/v2.3.15)
+### XX/XX/2026
+
+**Improved:**
+* A card's icon sits on its own line above the title, so a long title never wraps under it, and card titles wrap between words, not mid-word
+
 ## [v2.3.14](https://github.com/hibbitts-design/docsify-open-course-starter-kit-local/releases/tag/v2.3.14)
 ### 12/17/2026
 
