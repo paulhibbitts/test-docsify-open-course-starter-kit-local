@@ -5,6 +5,7 @@
 
 **Improved:**
 * A card's icon sits on its own line above the title, so a long title never wraps under it, and card titles wrap between words, not mid-word
+* Card icons are a little larger than the title, in the theme colour, and line up with its left edge; a title on two lines has tighter line spacing
 
 ## [v2.3.14](https://github.com/hibbitts-design/docsify-open-course-starter-kit-local/releases/tag/v2.3.14)
 ### 12/17/2026
