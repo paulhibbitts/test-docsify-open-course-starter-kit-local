@@ -1,5 +1,11 @@
 # Changelog
 
+## [v2.3.13](https://github.com/hibbitts-design/docsify-open-course-starter-kit-local/releases/tag/v2.3.13)
+### XX/XX/2026
+
+**New:**
+* Card titles can show in the heading colour, underlined only while the card is hovered (`card-titles-plain`, added to a card list)
+
 ## [v2.3.12](https://github.com/hibbitts-design/docsify-open-course-starter-kit-local/releases/tag/v2.3.12)
 ### 12/16/2026
 
