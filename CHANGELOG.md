@@ -4,10 +4,12 @@
 ### XX/XX/2026
 
 **New:**
+* Sites follow each reader's light or dark setting (Auto) by default, as Docsify-This templates and Docsify Site Starter sites do – comment out the Core Dark line in `docs/index.html` for light only
 * `card-icons-above` keeps a card's icon on its own line above the title, a little larger, and the ReadMe documents it and `card-titles-plain`
 * A Modules page shows every module on a card, with its full title, a short description and its week
 
 **Improved:**
+* Pages embedded in an LMS (`?embedded=true`) are light, as most LMSs are, even when the site follows each reader's light or dark setting – add `&dark-mode=auto` for an LMS with a dark mode
 * A card's icon sits beside the title, centred on its first line, and a long title wraps under its first word, not under the icon
 * In a list of one card per row, a label such as Section 1 shows just below an icon title
 * Secondary and rounded buttons, the sticky Previous/Next bar on phones and the Edit this Page link now also work with the Docsify core theme
