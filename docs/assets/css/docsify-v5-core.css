@@ -887,8 +887,9 @@ body:has(.markdown-section:empty) :is(aside.sidebar, button.sidebar-toggle) {
 }
 
 /* Font Awesome 7 makes every icon 1.25em wide: an icon without fa-fw keeps its own width, as in Font Awesome 6, so
-   existing pages look the same (such as the gap after each week's icon on a Schedule) */
-.markdown-section :is(.fas, .far, .fab):not(.fa-fw) {
+   existing pages look the same (such as the gap after each week's icon on a Schedule) – as a font icon or, with
+   Docsify-This's svg-icons=true, as an SVG */
+.markdown-section :is(.fas, .far, .fab, .svg-inline--fa):not(.fa-fw) {
   --fa-width: auto;
 }
 
