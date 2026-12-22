@@ -10,6 +10,7 @@
 * A Modules page shows every module on a card, with its full title, a short description and its week
 
 **Improved:**
+* Links between pages also work when viewed on GitHub or Codeberg
 * Pages embedded in an LMS also keep their light link colours, with the dark colour examples in theme.css and custom.css now set to skip them
 * Pages embedded in an LMS (`?embedded=true`) are light, as most LMSs are, even when the site follows each reader's light or dark setting – add `&dark-mode=auto` for an LMS with a dark mode
 * A card's icon sits beside the title, centred on its first line, and a long title wraps under its first word, not under the icon
