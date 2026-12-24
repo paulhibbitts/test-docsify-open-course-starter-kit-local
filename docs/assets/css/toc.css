@@ -211,10 +211,19 @@ body:has(.app-nav) .page_toc {
   }
 }
 
-/*
-.page_toc .active {
-  // border-left: 5px solid;
-  color: var(--link-color, #0374B5);
-  // padding-left: 10px;
+/* The heading being read, only while the ToC is beside the page.
+   Mixing in the text color keeps it readable in dark mode. */
+@container page-content (width > 980px) {
+  .page_toc ul a.active {
+    position: relative;
+    color: color-mix(in srgb, var(--link-color, #0374B5) 65%, var(--color-mono-max, black));
+  }
+  .page_toc ul a.active::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -8px;
+    border-left: 2px solid;
+  }
 }
-*/

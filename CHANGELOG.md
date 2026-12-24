@@ -4,6 +4,7 @@
 ### XX/XX/2026
 
 **New:**
+* The Page Table of Contents highlights the section being read as the page scrolls, while it is beside the page
 * The Continue where you left off link can show on the Modules page instead, as a Last viewed link to the last module opened (the `page` and `remember` settings)
 * Font Awesome 7.3.1 (was 6.6.0), with its newer icons such as Internet Archive (`:fab fa-internet-archive:`)
 * Sites follow each reader's light or dark setting (Auto) by default, as Docsify-This templates and Docsify Site Starter sites do – comment out the Core Dark line in `docs/index.html` for light only

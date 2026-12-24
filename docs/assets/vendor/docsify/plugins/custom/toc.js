@@ -31,7 +31,6 @@ var aTag = function(src) {
   // https://github.com/arendjr/text-clipper
   a.innerHTML = content;
   a.href = link.href;
-  a.onclick = tocClick
 
   // In order to remove this gotta fix the styles.
   a.setAttribute('class', 'anchor');
@@ -39,16 +38,109 @@ var aTag = function(src) {
   return a
 };
 
-var tocClick = function(e) {
-  var divs = document.querySelectorAll('.page_toc .active');
+// Each heading on the page and its link in the table of contents
+var tocItems = [];
 
-  // Remove the previous classes
-  [].forEach.call(divs, function(div) {
-    div.setAttribute('class', 'anchor')
+// The heading whose link was last clicked, and where it came to rest
+var clickedHeading = null;
+var clickedHeadingTop = 0;
+var movingToHeading = false;
+var movingTimer = null;
+
+var getTop = function(heading) {
+  return heading.getBoundingClientRect().top;
+};
+
+var highlightLink = function(currentLink) {
+  tocItems.forEach(function(item) {
+    if (item.link === currentLink) {
+      item.link.classList.add('active');
+      item.link.setAttribute('aria-current', 'location');
+    } else {
+      item.link.classList.remove('active');
+      item.link.removeAttribute('aria-current');
+    }
   });
+};
 
-  // Make sure this is attached to the parent not itself
-  e.currentTarget.setAttribute('class', 'active')
+// Scrolls a long table of contents so the highlighted link can be seen
+var keepLinkInView = function(link) {
+  var toc = document.querySelector('.page_toc');
+  if (!toc) {
+    return;
+  }
+  var tocPosition = toc.getBoundingClientRect();
+  var linkPosition = link.getBoundingClientRect();
+
+  if (linkPosition.top < tocPosition.top) {
+    toc.scrollTop = toc.scrollTop - (tocPosition.top - linkPosition.top);
+  } else if (linkPosition.bottom > tocPosition.bottom) {
+    toc.scrollTop = toc.scrollTop + (linkPosition.bottom - tocPosition.bottom);
+  }
+};
+
+// Waits until the page has been still for a moment
+var waitForMoveToEnd = function() {
+  movingToHeading = true;
+  clearTimeout(movingTimer);
+  movingTimer = setTimeout(function() {
+    movingToHeading = false;
+    if (clickedHeading) {
+      clickedHeadingTop = getTop(clickedHeading);
+    }
+  }, 200);
+};
+
+// Follows clicks in the table of contents and in the sidebar
+var onClick = function(e) {
+  var clickedLink = e.target.closest('a');
+  if (!clickedLink) {
+    return;
+  }
+  tocItems.forEach(function(item) {
+    if (item.link.href === clickedLink.href) {
+      clickedHeading = item.heading;
+      highlightLink(item.link);
+      waitForMoveToEnd();
+    }
+  });
+};
+
+// Highlights the last heading above the middle of the window, like Docsify's
+// sidebar does. At the top of the page it is always the first heading.
+var highlightCurrentHeading = function() {
+  if (tocItems.length === 0) {
+    return;
+  }
+  var middle = window.innerHeight / 2;
+  var currentLink = tocItems[0].link;
+
+  if (window.scrollY > 0) {
+    tocItems.forEach(function(item) {
+      if (getTop(item.heading) < middle) {
+        currentLink = item.link;
+      }
+    });
+  }
+  highlightLink(currentLink);
+  keepLinkInView(currentLink);
+};
+
+var onScroll = function() {
+  if (movingToHeading) {
+    waitForMoveToEnd();
+    return;
+  }
+
+  // Keep a clicked link highlighted until the reader scrolls away from it
+  if (clickedHeading) {
+    var distance = Math.abs(getTop(clickedHeading) - clickedHeadingTop);
+    if (distance < 40) {
+      return;
+    }
+    clickedHeading = null;
+  }
+  highlightCurrentHeading();
 };
 
 var createList = function(wrapper, count) {
@@ -108,6 +200,11 @@ var buildTOC = function(options) {
     .join(',');
   var headers = getHeaders(selector).filter(h => h.id);
 
+  tocItems = [];
+  clickedHeading = null;
+  movingToHeading = false;
+  clearTimeout(movingTimer);
+
   headers.reduce(function(prev, curr, index) {
     var currentLevel = getLevel(curr.tagName);
     var offset = currentLevel - prev;
@@ -120,7 +217,9 @@ var buildTOC = function(options) {
 
     var li = document.createElement('li');
 
-    wrapper.appendChild(li).appendChild(aTag(curr));
+    var link = aTag(curr);
+    wrapper.appendChild(li).appendChild(link);
+    tocItems.push({ heading: curr, link: link });
 
     lastLi = li;
 
@@ -159,6 +258,8 @@ function plugin(hook, vm) {
 
     scheduleNavbarHeightUpdate();
     window.addEventListener('resize', scheduleNavbarHeightUpdate);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('click', onClick);
   });
 
   hook.doneEach(function () {
@@ -219,6 +320,7 @@ function plugin(hook, vm) {
     }
 
     nav.appendChild(container);
+    highlightCurrentHeading();
   });
 }
 
