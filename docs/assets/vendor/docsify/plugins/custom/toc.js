@@ -107,15 +107,26 @@ var onClick = function(e) {
 };
 
 // Highlights the last heading above the middle of the window, like Docsify's
-// sidebar does. At the top of the page it is always the first heading.
+// sidebar does
 var highlightCurrentHeading = function() {
   if (tocItems.length === 0) {
     return;
   }
+  var pageScroll = document.documentElement.scrollHeight - window.innerHeight;
+
+  // The whole page can be seen, so there is no single heading to highlight
+  if (pageScroll <= 0) {
+    highlightLink(null);
+    return;
+  }
+
   var middle = window.innerHeight / 2;
   var currentLink = tocItems[0].link;
 
-  if (window.scrollY > 0) {
+  if (window.scrollY >= pageScroll - 2) {
+    // At the end of the page it is always the last heading
+    currentLink = tocItems[tocItems.length - 1].link;
+  } else if (window.scrollY > 0) {
     tocItems.forEach(function(item) {
       if (getTop(item.heading) < middle) {
         currentLink = item.link;
@@ -124,6 +135,13 @@ var highlightCurrentHeading = function() {
   }
   highlightLink(currentLink);
   keepLinkInView(currentLink);
+};
+
+// Images and embeds can change the height of the page as they load
+var onPageResize = function() {
+  if (!clickedHeading) {
+    highlightCurrentHeading();
+  }
 };
 
 var onScroll = function() {
@@ -198,7 +216,11 @@ var buildTOC = function(options) {
     .split(',')
     .map(function(h) { return options.scope + ' ' + h.trim(); })
     .join(',');
-  var headers = getHeaders(selector).filter(h => h.id);
+  var headers = getHeaders(selector).filter(function(heading) {
+    // Card titles are links to other pages, not sections of this one
+    var isCardTitle = heading.closest('.card');
+    return heading.id && !isCardTitle;
+  });
 
   tocItems = [];
   clickedHeading = null;
@@ -260,6 +282,7 @@ function plugin(hook, vm) {
     window.addEventListener('resize', scheduleNavbarHeightUpdate);
     window.addEventListener('scroll', onScroll, { passive: true });
     document.addEventListener('click', onClick);
+    new ResizeObserver(onPageResize).observe(document.body);
   });
 
   hook.doneEach(function () {
@@ -274,8 +297,8 @@ function plugin(hook, vm) {
 
   	const toc = buildTOC(userOptions);
 
-    // Just unset it for now.
-    if (!toc.innerHTML) {
+    // A page with fewer than two headings doesn't need a table of contents
+    if (tocItems.length < 2) {
       nav.innerHTML = null
       return;
     }
