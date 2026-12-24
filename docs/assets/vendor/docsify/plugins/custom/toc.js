@@ -137,7 +137,7 @@ var highlightCurrentHeading = function() {
   keepLinkInView(currentLink);
 };
 
-// Images and embeds can change the height of the page as they load
+// The page's height changes as images and embeds load, or with the window
 var onPageResize = function() {
   if (!clickedHeading) {
     highlightCurrentHeading();
@@ -282,7 +282,8 @@ function plugin(hook, vm) {
     window.addEventListener('resize', scheduleNavbarHeightUpdate);
     window.addEventListener('scroll', onScroll, { passive: true });
     document.addEventListener('click', onClick);
-    new ResizeObserver(onPageResize).observe(document.body);
+    window.addEventListener('resize', onPageResize);
+    new ResizeObserver(onPageResize).observe(window.Docsify.dom.find('.markdown-section'));
   });
 
   hook.doneEach(function () {
