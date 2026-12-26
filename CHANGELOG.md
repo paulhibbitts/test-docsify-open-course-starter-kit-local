@@ -4,7 +4,7 @@
 ### XX/XX/2026
 
 **New:**
-* The Page Table of Contents highlights the section being read as the page scrolls, while it is beside the page
+* The Page Table of Contents highlights the section being read as the page scrolls, or the section a link goes straight to, while it is beside the page
 * The Continue where you left off link can show on the Modules page instead, as a Last viewed link to the last module opened (the `page` and `remember` settings)
 * Font Awesome 7.3.1 (was 6.6.0), with its newer icons such as Internet Archive (`:fab fa-internet-archive:`)
 * Sites follow each reader's light or dark setting (Auto) by default, as Docsify-This templates and Docsify Site Starter sites do – comment out the Core Dark line in `docs/index.html` for light only
@@ -15,6 +15,7 @@
 * The Page Table of Contents leaves out card titles, and pages with fewer than two headings to list don't show one
 * With the Page Table of Contents, text keeps its usual maximum width on wide screens, and the Table of Contents is slightly smaller on sites with a Sidebar
 * With a Sidebar, text starts at the same place on pages with and without a Page Table of Contents
+* Links in the Page Table of Contents menu on phones are easier to tap, and screen readers announce the Table of Contents by name
 * The closed 'On this page' menu of the Page Table of Contents is skipped when using the keyboard
 * Links between pages also work when viewed on GitHub or Codeberg
 * Pages embedded in an LMS also keep their light link colours, with the dark colour examples in theme.css and custom.css now set to skip them
